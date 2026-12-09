@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abastecimiento para Restaurantes — Mercado Cercano</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-restaurant">
+  <div class="restaurant-layout">
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/>
+        </svg>
+        <span>Mercado Cercano</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Menú principal de restaurante">
+        <a href="restaurante.html" class="sidebar-link active" aria-current="page">Catálogo mayorista</a>
+        <a href="#modal-programados" class="sidebar-link">Pedidos programados</a>
+        <a href="comprador.html" class="sidebar-link">Compra por menor</a>
+        <a href="vendedor.html" class="sidebar-link">Puestos afiliados</a>
+        <a href="index.html" class="sidebar-link">Cambiar perfil</a>
+      </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="restaurant-main">
+      <header class="restaurant-header">
+        <div>
+          <h1>Abastecimiento para Restaurantes</h1>
+          <p class="header-subtitle">Entrega programada 6:00 a. m. en tu local o recojo directo en mercado</p>
+        </div>
+        <a href="#modal-confirmar-mayorista" class="btn btn-primary">Confirmar pedido (S/ 312.00)</a>
+      </header>
+
+      <main class="restaurant-content">
+        <section class="card-green" aria-labelledby="insumos-mayor-titulo">
+          <h2 id="insumos-mayor-titulo">Insumos por mayor disponibles hoy</h2>
+          <p>Precios directos de puesto con comprobante electrónico y pesaje verificado.</p>
+        </section>
+
+        <div class="table-wrapper">
+          <table class="wholesale-table">
+            <thead>
+              <tr>
+                <th>Producto y presentación</th>
+                <th>Puesto</th>
+                <th>Precio mayorista</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tomate italiano</strong> — Caja 20 kg</td>
+                <td>Puesto Doña Rosa</td>
+                <td><strong>S/ 62.00</strong></td>
+                <td>
+                  <label class="add-toggle">
+                    <input type="checkbox" checked>
+                    <span class="btn btn-primary add-label-off">Pedir caja</span>
+                    <span class="btn btn-added add-label-on">En pedido ✓</span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Papa amarilla</strong> — Saco 50 kg</td>
+                <td>Puesto Doña Rosa</td>
+                <td><strong>S/ 185.00</strong></td>
+                <td>
+                  <label class="add-toggle">
+                    <input type="checkbox" checked>
+                    <span class="btn btn-primary add-label-off">Pedir saco</span>
+                    <span class="btn btn-added add-label-on">En pedido ✓</span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Cebolla roja</strong> — Saco 25 kg</td>
+                <td>Hortalizas El Sol</td>
+                <td><strong>S/ 65.00</strong></td>
+                <td>
+                  <label class="add-toggle">
+                    <input type="checkbox" checked>
+                    <span class="btn btn-primary add-label-off">Pedir saco</span>
+                    <span class="btn btn-added add-label-on">En pedido ✓</span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Limón sutil</strong> — Malla 20 kg</td>
+                <td>Cítricos Don Pepe</td>
+                <td><strong>S/ 88.00</strong></td>
+                <td>
+                  <label class="add-toggle">
+                    <input type="checkbox">
+                    <span class="btn btn-primary add-label-off">Pedir malla</span>
+                    <span class="btn btn-added add-label-on">En pedido ✓</span>
+                  </label>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Pollo entero fresco</strong> — Jaba 15 kg</td>
+                <td>Avícola Don Lucho</td>
+                <td><strong>S/ 165.00</strong></td>
+                <td>
+                  <label class="add-toggle">
+                    <input type="checkbox">
+                    <span class="btn btn-primary add-label-off">Pedir jaba</span>
+                    <span class="btn btn-added add-label-on">En pedido ✓</span>
+                  </label>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal CSS: Confirmar pedido mayorista -->
+  <div id="modal-confirmar-mayorista" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-mayorista">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="titulo-mayorista">Resumen de abastecimiento</h2>
+        <a href="#" class="btn btn-secondary">Cerrar</a>
+      </div>
+      <div class="card-green">
+        <p><strong>Restaurante:</strong> El Buen Sabor (RUC 20601234567)</p>
+        <p><strong>Detalle:</strong> 1 caja Tomate (S/ 62.00) + 1 saco Papa amarilla (S/ 185.00) + 1 saco Cebolla (S/ 65.00)</p>
+        <p><strong>Total: S/ 312.00</strong> — Entrega mañana 6:00 a. m.</p>
+      </div>
+      <a href="#mayorista-enviado" class="btn btn-primary btn-block">Enviar orden a puestos</a>
+    </div>
+  </div>
+
+  <!-- Modal CSS: Orden enviada -->
+  <div id="mayorista-enviado" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-orden-ok">
+    <div class="modal-box">
+      <div class="card-green">
+        <h2 id="titulo-orden-ok">¡Orden mayorista confirmada!</h2>
+        <p>Los puestos han recibido tu pedido y estará listo a las 6:00 a. m.</p>
+      </div>
+      <a href="#" class="btn btn-primary btn-block">Listo</a>
+    </div>
+  </div>
+
+  <!-- Modal CSS: Pedidos programados -->
+  <div id="modal-programados" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-prog">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="titulo-prog">Pedidos programados</h2>
+        <a href="#" class="btn btn-secondary">Cerrar</a>
+      </div>
+      <div class="card-green">
+        <p><strong>Entrega recurrente:</strong> Lunes, miércoles y viernes — 6:00 a. m.</p>
+        <p><strong>Estado:</strong> Activo con Puesto Doña Rosa y Hortalizas El Sol</p>
+      </div>
+      <a href="#" class="btn btn-primary btn-block">Volver al catálogo</a>
+    </div>
+  </div>
+</body>
+</html>

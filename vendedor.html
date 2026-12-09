@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi puesto: Doña Rosa — Mercado Cercano</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-mobile">
+  <div class="mobile-shell">
+    <!-- 1. Encabezado -->
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <h1>Mi puesto: Doña Rosa</h1>
+        <a href="index.html" class="link-back">Inicio</a>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <!-- 2. Botón naranja grande: Subir producto -->
+      <a href="#modal-subir" class="btn btn-primary btn-block">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7V4z"/>
+        </svg>
+        <span>Subir producto</span>
+      </a>
+
+      <!-- 3. Tarjeta Sugerencia de la IA -->
+      <section class="card-green ai-card" aria-label="Sugerencia de precio de la IA">
+        <div class="ai-card-header">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/>
+          </svg>
+          <p class="ai-card-text">Sugerencia de la IA: Tomate, S/3.50</p>
+        </div>
+        <div class="ai-card-actions">
+          <a href="#confirmacion-ia" class="btn btn-primary">Aceptar</a>
+          <a href="#modal-editar-ia" class="btn btn-secondary">Editar</a>
+        </div>
+      </section>
+
+      <!-- 4. Lista de productos con interruptor Disponible/Agotado -->
+      <section class="product-section" aria-labelledby="lista-productos-titulo">
+        <h2 id="lista-productos-titulo" class="section-title">Productos del puesto</h2>
+
+        <ul class="product-list">
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Papa amarilla (1 kg)</span>
+              <span class="product-price">S/ 4.20</span>
+            </div>
+            <label class="stock-switch">
+              <input type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-label-on">Disponible</span>
+              <span class="switch-label-off">Agotado</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Cebolla roja (1 kg)</span>
+              <span class="product-price">S/ 2.80</span>
+            </div>
+            <label class="stock-switch">
+              <input type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-label-on">Disponible</span>
+              <span class="switch-label-off">Agotado</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Limón sutil (1 kg)</span>
+              <span class="product-price">S/ 5.00</span>
+            </div>
+            <label class="stock-switch">
+              <input type="checkbox">
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-label-on">Disponible</span>
+              <span class="switch-label-off">Agotado</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Zanahoria fresca (1 kg)</span>
+              <span class="product-price">S/ 2.50</span>
+            </div>
+            <label class="stock-switch">
+              <input type="checkbox" checked>
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-label-on">Disponible</span>
+              <span class="switch-label-off">Agotado</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 5. Barra de navegación inferior con 3 opciones y texto -->
+    <nav class="bottom-nav" aria-label="Navegación del vendedor">
+      <a href="vendedor.html" class="bottom-nav-item active" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4 6h16v4H4V6zm0 6h16v6H4v-6z"/>
+        </svg>
+        <span>Productos</span>
+      </a>
+      <a href="#modal-pedidos-vendedor" class="bottom-nav-item">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M5 4h14v16H5V4zm3 4v2h8V8H8zm0 4v2h6v-2H8z"/>
+        </svg>
+        <span>Pedidos</span>
+      </a>
+      <a href="#modal-mi-puesto" class="bottom-nav-item">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M3 9l2-5h14l2 5v2h-2v9H5v-9H3V9z"/>
+        </svg>
+        <span>Mi puesto</span>
+      </a>
+    </nav>
+
+    <!-- Modal CSS: Subir producto -->
+    <div id="modal-subir" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-subir">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-subir">Subir producto nuevo</h2>
+          <a href="#" class="btn btn-secondary">Cerrar</a>
+        </div>
+        <form class="modal-form" action="#producto-guardado">
+          <div class="form-group">
+            <label for="prod-nombre">Nombre del producto</label>
+            <input id="prod-nombre" type="text" placeholder="Ej. Choclo serrano (unidad)" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-precio">Precio en soles (S/)</label>
+            <input id="prod-precio" type="text" placeholder="Ej. 2.00" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-unidad">Unidad de venta</label>
+            <select id="prod-unidad">
+              <option>Por kilogramo (1 kg)</option>
+              <option>Por unidad</option>
+              <option>Por atado / manojo</option>
+              <option>Por caja / saco</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Guardar producto</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Editar sugerencia IA -->
+    <div id="modal-editar-ia" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-ia">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-editar-ia">Editar precio: Tomate</h2>
+          <a href="#" class="btn btn-secondary">Cerrar</a>
+        </div>
+        <form class="modal-form" action="#confirmacion-ia">
+          <div class="form-group">
+            <label for="precio-tomate">Nuevo precio por kilo (S/)</label>
+            <input id="precio-tomate" type="text" value="3.50">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Publicar Tomate</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Confirmación IA -->
+    <div id="confirmacion-ia" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-ok-ia">
+      <div class="modal-box">
+        <div class="card-green">
+          <h2 id="titulo-ok-ia">¡Tomate publicado!</h2>
+          <p>El precio S/ 3.50 ya está visible para compradores y restaurantes.</p>
+        </div>
+        <a href="#" class="btn btn-primary btn-block">Listo</a>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Producto guardado -->
+    <div id="producto-guardado" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-ok-prod">
+      <div class="modal-box">
+        <div class="card-green">
+          <h2 id="titulo-ok-prod">¡Producto agregado!</h2>
+          <p>Tu nuevo producto ya aparece como Disponible en tu puesto.</p>
+        </div>
+        <a href="#" class="btn btn-primary btn-block">Volver a productos</a>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Pedidos del puesto -->
+    <div id="modal-pedidos-vendedor" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-pedidos-vend">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-pedidos-vend">Pedidos por preparar</h2>
+          <a href="#" class="btn btn-secondary">Cerrar</a>
+        </div>
+        <ul class="product-list">
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Pedido #104 — Delivery</span>
+              <span class="product-stall">2 kg Papa amarilla, 1 kg Cebolla</span>
+              <span class="product-price">Total: S/ 11.20</span>
+            </div>
+            <a href="#" class="btn btn-primary">Listo</a>
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Pedido #105 — Recojo</span>
+              <span class="product-stall">Restaurante El Buen Sabor (1 caja tomate)</span>
+              <span class="product-price">Total: S/ 62.00</span>
+            </div>
+            <a href="#" class="btn btn-primary">Listo</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Información de Mi puesto -->
+    <div id="modal-mi-puesto" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-info-puesto">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-info-puesto">Mi puesto: Doña Rosa</h2>
+          <a href="#" class="btn btn-secondary">Cerrar</a>
+        </div>
+        <div class="card-green">
+          <p><strong>Ubicación:</strong> Puesto 42 — Pasaje Verduras, Mercado Central</p>
+          <p><strong>Horario:</strong> Lunes a domingo, 6:00 a. m. a 3:00 p. m.</p>
+          <p><strong>Modalidades:</strong> Delivery y recojo en puesto</p>
+        </div>
+        <a href="index.html" class="btn btn-primary btn-block">Cambiar de perfil</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

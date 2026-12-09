@@ -1,0 +1,730 @@
+/* =========================================================
+   MERCADO CERCANO — HOJA DE ESTILOS COMPARTIDA (HTML5 + CSS3)
+   Paleta 60-30-10:
+   - 60% Crema:   #FAF3E3
+   - 30% Verde:   #2E7D32 (encabezados, tarjetas, íconos)
+   - 10% Naranja: #F57C00 (solo botones de acción principal)
+   - Texto oscuro alto contraste: #3E2723
+   ========================================================= */
+:root {
+  --bg-cream: #FAF3E3;
+  --cream-alt: #EFE4CA;
+  --green-main: #2E7D32;
+  --green-dark: #1B5E20;
+  --orange-cta: #F57C00;
+  --orange-hover: #E65100;
+  --text-dark: #3E2723;
+  --text-light: #FAF3E3;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 32px;
+  height: 32px;
+}
+
+/* =========================================================
+   BOTONES (Mínimo 48px de alto, alto contraste)
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--text-dark);
+  outline-offset: 2px;
+}
+
+/* 10% Naranja: SOLO botones de acción principal con texto #3E2723 */
+.btn-primary {
+  background-color: var(--orange-cta);
+  color: var(--text-dark);
+  border-color: var(--text-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--orange-hover);
+  color: var(--text-light);
+}
+
+/* Botones secundarios en crema (sin naranja) */
+.btn-secondary {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  border-color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+  background-color: var(--cream-alt);
+}
+
+/* Estado confirmado en verde (sin naranja) */
+.btn-added {
+  background-color: var(--green-main);
+  color: var(--text-light);
+  border-color: var(--green-dark);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+}
+
+.btn-large {
+  min-height: 64px;
+  font-size: 20px;
+}
+
+/* =========================================================
+   TARJETAS Y ENCABEZADOS VERDES (30% Verde #2E7D32)
+   ========================================================= */
+.top-header,
+.mobile-header,
+.card-green {
+  background-color: var(--green-main);
+  color: var(--text-light);
+}
+
+.card-green {
+  padding: 18px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* =========================================================
+   PANTALLA 1: index.html (PORTADA)
+   ========================================================= */
+.top-header {
+  padding: 28px 16px;
+}
+
+.header-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-title h1 {
+  font-size: 30px;
+}
+
+.header-subtitle {
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.home-main {
+  max-width: 780px;
+  margin: 28px auto;
+  padding: 0 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.role-card {
+  background-color: var(--bg-cream);
+  border: 3px solid var(--green-main);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.role-card h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.role-intro {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.role-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-strip-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PANTALLAS MÓVILES: vendedor.html y comprador.html (max 420px)
+   ========================================================= */
+.page-mobile {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.mobile-shell {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-header {
+  padding: 18px 16px;
+}
+
+.mobile-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-header h1 {
+  font-size: 22px;
+}
+
+.link-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 2px solid var(--text-light);
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.mobile-content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Tarjeta Sugerencia IA en vendedor.html */
+.ai-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ai-card-text {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.ai-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* Lista de productos */
+.section-title {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--bg-cream);
+  border: 2px solid var(--green-main);
+  border-radius: var(--radius);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.product-stall {
+  font-size: 18px;
+  color: var(--green-dark);
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 19px;
+}
+
+/* Interruptor Disponible / Agotado (CSS puro) */
+.stock-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.stock-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.switch-track {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  background-color: #795548;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-cream);
+  transition: transform 0.2s ease;
+}
+
+.stock-switch input:checked + .switch-track {
+  background-color: var(--green-main);
+}
+
+.stock-switch input:checked + .switch-track::after {
+  transform: translateX(22px);
+}
+
+.switch-label-on {
+  display: none;
+  color: var(--green-dark);
+}
+
+.switch-label-off {
+  display: inline;
+  color: var(--text-dark);
+}
+
+.stock-switch input:checked ~ .switch-label-on {
+  display: inline;
+}
+
+.stock-switch input:checked ~ .switch-label-off {
+  display: none;
+}
+
+/* Botón interactivo Agregar / Agregado sin JS */
+.add-toggle {
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.add-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.add-label-on {
+  display: none;
+}
+
+.add-toggle input:checked ~ .add-label-off {
+  display: none;
+}
+
+.add-toggle input:checked ~ .add-label-on {
+  display: inline-flex;
+}
+
+/* Selector Delivery / Recojo y buscador en comprador.html */
+.delivery-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.mode-option {
+  cursor: pointer;
+}
+
+.mode-option input {
+  position: absolute;
+  opacity: 0;
+}
+
+.mode-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--text-light);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.mode-option input:checked + span {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 2px solid var(--green-main);
+  border-radius: var(--radius);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 18px;
+}
+
+/* Barra de navegación inferior (3 opciones) */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--green-main);
+  border-top: 2px solid var(--green-dark);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 8px 4px;
+  color: var(--text-light);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bottom-nav-item.active {
+  background-color: var(--green-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================
+   PANTALLA 4: restaurante.html (WEB CON MENÚ LATERAL)
+   ========================================================= */
+.restaurant-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background-color: var(--green-main);
+  color: var(--text-light);
+  padding: 20px 16px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+.sidebar-link.active,
+.sidebar-link:hover {
+  background-color: var(--green-dark);
+}
+
+.restaurant-main {
+  flex: 1;
+  padding: 24px 16px;
+}
+
+.restaurant-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.restaurant-header h1 {
+  font-size: 26px;
+}
+
+.restaurant-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 2px solid var(--green-main);
+  border-radius: var(--radius);
+}
+
+.wholesale-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-cream);
+}
+
+.wholesale-table th,
+.wholesale-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--green-main);
+  font-size: 18px;
+}
+
+.wholesale-table th {
+  background-color: var(--green-main);
+  color: var(--text-light);
+}
+
+.wholesale-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   VENTANAS MODALES INTERACTIVAS (100% CSS :target)
+   ========================================================= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(62, 39, 35, 0.75);
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal-overlay:target {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--bg-cream);
+  border: 3px solid var(--green-main);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-header h2 {
+  font-size: 20px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--green-main);
+  border-radius: var(--radius);
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 18px;
+}
+
+/* =========================================================
+   MEDIA QUERIES (Adaptación móvil y computadora)
+   ========================================================= */
+@media (min-width: 768px) {
+  .role-actions {
+    flex-direction: row;
+  }
+
+  .role-actions .btn {
+    flex: 1;
+  }
+
+  .info-strip-grid {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  /* Marco limpio en escritorio para vistas móviles de 420px */
+  .page-mobile {
+    padding: 24px 16px;
+  }
+
+  .mobile-shell {
+    min-height: auto;
+    border: 3px solid var(--green-main);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* Menú lateral fijo a la izquierda en restaurante.html */
+  .restaurant-layout {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    padding: 28px 20px;
+  }
+
+  .restaurant-main {
+    padding: 32px;
+  }
+
+  .restaurant-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprar en el mercado — Mercado Cercano</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-mobile">
+  <div class="mobile-shell">
+    <!-- 1. Encabezado y modalidad Delivery / Recojo -->
+    <header class="mobile-header">
+      <div class="mobile-header-top">
+        <h1>Mercado Cercano</h1>
+        <a href="index.html" class="link-back">Inicio</a>
+      </div>
+
+      <div class="delivery-toggle" role="group" aria-label="Elegir delivery o recojo">
+        <label class="mode-option">
+          <input type="radio" name="entrega" checked>
+          <span>Delivery</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="entrega">
+          <span>Recojo</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="mobile-content">
+      <!-- 2. Buscador accesible -->
+      <form class="search-box" role="search" action="#productos-frescos">
+        <label for="buscar-producto" class="sr-only">Buscar producto en el mercado</label>
+        <input id="buscar-producto" type="search" placeholder="Buscar tomate, papa, pollo...">
+      </form>
+
+      <!-- 3. Banner del mercado cercano -->
+      <section class="card-green" aria-label="Mercado seleccionado">
+        <p><strong>Mercado Central — A 600 m de ti</strong></p>
+        <p>Entrega hoy en 35 min o recojo directo en puesto.</p>
+      </section>
+
+      <!-- 4. Lista de productos frescos con botón Agregar -->
+      <section class="product-section" aria-labelledby="productos-frescos">
+        <h2 id="productos-frescos" class="section-title">Productos frescos disponibles</h2>
+
+        <ul class="product-list">
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Tomate italiano (1 kg)</span>
+              <span class="product-stall">Puesto Doña Rosa</span>
+              <span class="product-price">S/ 3.50</span>
+            </div>
+            <label class="add-toggle">
+              <input type="checkbox" checked>
+              <span class="btn btn-primary add-label-off">Agregar</span>
+              <span class="btn btn-added add-label-on">Agregado ✓</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Papa amarilla (1 kg)</span>
+              <span class="product-stall">Puesto Doña Rosa</span>
+              <span class="product-price">S/ 4.20</span>
+            </div>
+            <label class="add-toggle">
+              <input type="checkbox" checked>
+              <span class="btn btn-primary add-label-off">Agregar</span>
+              <span class="btn btn-added add-label-on">Agregado ✓</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Pollo fresco entero (1 kg)</span>
+              <span class="product-stall">Avícola Don Lucho</span>
+              <span class="product-price">S/ 11.50</span>
+            </div>
+            <label class="add-toggle">
+              <input type="checkbox">
+              <span class="btn btn-primary add-label-off">Agregar</span>
+              <span class="btn btn-added add-label-on">Agregado ✓</span>
+            </label>
+          </li>
+
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Cebolla roja (1 kg)</span>
+              <span class="product-stall">Puesto Doña Rosa</span>
+              <span class="product-price">S/ 2.80</span>
+            </div>
+            <label class="add-toggle">
+              <input type="checkbox">
+              <span class="btn btn-primary add-label-off">Agregar</span>
+              <span class="btn btn-added add-label-on">Agregado ✓</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Botón principal para revisar canasta -->
+      <a href="#modal-canasta" class="btn btn-primary btn-block">
+        <span>Ver canasta (S/ 7.70)</span>
+      </a>
+    </main>
+
+    <!-- 5. Barra de navegación inferior con 3 opciones y texto -->
+    <nav class="bottom-nav" aria-label="Navegación del comprador">
+      <a href="comprador.html" class="bottom-nav-item active" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M4 4h16l1 5H3l1-5zm0 7h16v9H4v-9z"/>
+        </svg>
+        <span>Explorar</span>
+      </a>
+      <a href="#modal-canasta" class="bottom-nav-item">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 4h2l2.6 10.4A2 2 0 0 0 9.5 16h7.8a2 2 0 0 0 1.9-1.4L21 8H7.2L6.5 5H3V4z"/>
+        </svg>
+        <span>Canasta</span>
+      </a>
+      <a href="#modal-pedidos-comprador" class="bottom-nav-item">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M5 4h14v16H5V4zm3 4v2h8V8H8zm0 4v2h6v-2H8z"/>
+        </svg>
+        <span>Pedidos</span>
+      </a>
+    </nav>
+
+    <!-- Modal CSS: Canasta de compras -->
+    <div id="modal-canasta" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-canasta">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-canasta">Tu canasta</h2>
+          <a href="#" class="btn btn-secondary">Seguir comprando</a>
+        </div>
+        <ul class="product-list">
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Tomate italiano (1 kg)</span>
+              <span class="product-stall">Puesto Doña Rosa</span>
+            </div>
+            <span class="product-price">S/ 3.50</span>
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <span class="product-name">Papa amarilla (1 kg)</span>
+              <span class="product-stall">Puesto Doña Rosa</span>
+            </div>
+            <span class="product-price">S/ 4.20</span>
+          </li>
+        </ul>
+        <div class="card-green">
+          <p><strong>Total a pagar: S/ 7.70</strong></p>
+          <p>Pago contra entrega (Yape, Plin o efectivo)</p>
+        </div>
+        <a href="#pedido-confirmado" class="btn btn-primary btn-block">Confirmar pedido</a>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Pedido confirmado -->
+    <div id="pedido-confirmado" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-pedido-ok">
+      <div class="modal-box">
+        <div class="card-green">
+          <h2 id="titulo-pedido-ok">¡Pedido enviado al mercado!</h2>
+          <p>Doña Rosa está alistando tus productos. Tiempo estimado: 35 minutos.</p>
+        </div>
+        <a href="#" class="btn btn-primary btn-block">Aceptar</a>
+      </div>
+    </div>
+
+    <!-- Modal CSS: Mis pedidos -->
+    <div id="modal-pedidos-comprador" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="titulo-mis-pedidos">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="titulo-mis-pedidos">Mis pedidos</h2>
+          <a href="#" class="btn btn-secondary">Cerrar</a>
+        </div>
+        <div class="card-green">
+          <p><strong>Pedido #104 — En preparación</strong></p>
+          <p>Puesto Doña Rosa • Total: S/ 7.70</p>
+        </div>
+        <a href="#" class="btn btn-primary btn-block">Volver a comprar</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
